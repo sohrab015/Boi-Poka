@@ -1,24 +1,23 @@
-const getStoredBook = () => {
-  const storedBookStr = localStorage.getItem("readList");
-
-  if (storedBookStr) {
-    const storedBookData = JSON.parse(storedBookStr);
-    return storedBookData;
-  } else {
-    return [];
-  }
+const readStoredIds = key => {
+  const storedValue = localStorage.getItem(key);
+  return storedValue ? JSON.parse(storedValue).map(Number) : [];
 };
 
-const addToStoredDb = (id) => {
-  const storeBookData = getStoredBook();
+const addStoredId = (key, id) => {
+  const storedIds = readStoredIds(key);
+  const numericId = Number(id);
 
-  if (storeBookData.includes(id)) {
-    alert("Brh, this item is already exist");
-  } else {
-    storeBookData.push(id);
-    const data = JSON.stringify(storeBookData);
-    localStorage.setItem("readList", data)
+  if (storedIds.includes(numericId)) {
+    return false;
   }
+
+  localStorage.setItem(key, JSON.stringify([...storedIds, numericId]));
+  return true;
 };
 
-export { addToStoredDb };
+const getStoredBook = () => readStoredIds('readList');
+const addToStoredDb = id => addStoredId('readList', id);
+const getStoredWishlist = () => readStoredIds('wishList');
+const addToWishlist = id => addStoredId('wishList', id);
+
+export { addToStoredDb, addToWishlist, getStoredBook, getStoredWishlist };

@@ -1,54 +1,48 @@
 import React from 'react';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 
 const Navbar = () => {
-
-    const links = <>
-    <NavLink to='/'><li className='mx-5'>Home</li></NavLink>
-    <NavLink to='/about'><li className='mx-5'>About</li></NavLink>
-    <li className='mx-5'>Listed Books</li>
-    <li className='mx-5'>Pages to Read</li>
-    </>
+    const links = [
+        ['Home', '/'],
+        ['About', '/about'],
+        ['My Lists', '/readList'],
+        ['Pages to Read', '/pagesToRead'],
+    ];
+    const renderLinks = () => links.map(([label, to]) => (
+        <li key={to}>
+            <NavLink to={to} end={to === '/'} className={({ isActive }) => `rounded-full px-4 py-2 text-sm font-semibold transition ${isActive ? 'bg-emerald-50 text-emerald-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}>
+                {label}
+            </NavLink>
+        </li>
+    ));
 
     return (
-        <div>
-
-            <div className="navbar bg-base-100 shadow-sm">
-                <div className="navbar-start">
-
-                    {/* small device dropdown */}
-                    <div className="dropdown">
-                        <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-                            <svg aria-label="Menu" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
-                        </div>
-
-                        {/* small icon menu */}
-                        <ul
-                            tabIndex={-1}
-                            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                            {links}
+        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 px-5 backdrop-blur sm:px-8">
+            <nav className="navbar mx-auto min-h-20 max-w-6xl px-0">
+                <div className="navbar-start gap-2">
+                    <div className="dropdown lg:hidden">
+                        <button type="button" tabIndex={0} aria-label="Open navigation menu" className="btn btn-ghost btn-circle text-slate-700">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                        <ul tabIndex={0} className="menu dropdown-content z-40 mt-3 w-56 rounded-2xl border border-slate-100 bg-white p-3 shadow-xl">
+                            {renderLinks()}
                         </ul>
                     </div>
-
-                    {/* brand name */}
-                    <a className="btn btn-ghost text-xl">Boi Poka</a>
+                    <Link to="/" className="flex items-center gap-2 text-xl font-black tracking-tight text-slate-900">
+                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-800 text-lg text-white">B</span>
+                        Boi Poka
+                    </Link>
                 </div>
-
-                {/* large icon menu */}
                 <div className="navbar-center hidden lg:flex">
-                    <ul className="menu menu-horizontal px-1">
-                        {links}
-                    </ul>
+                    <ul className="menu menu-horizontal items-center gap-1 px-1">{renderLinks()}</ul>
                 </div>
-
-                {/* small icon menu */}
                 <div className="navbar-end">
-                    <a className="btn">Sign In</a>
-                    <a className="btn">Sign Up</a>
+                    <Link to="/readList" className="rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900">My shelf</Link>
                 </div>
-            </div>
-
-        </div>
+            </nav>
+        </header>
     );
 };
 

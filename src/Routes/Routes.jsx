@@ -6,6 +6,8 @@ import ErrorPage from '../Pages/ErrorPages/ErrorPage';
 import Home from '../Pages/Home/Home';
 import About from '../Pages/About/About';
 import BookDetails from '../Pages/BookDetails/BookDetails';
+import ReadList from '../Pages/ReadList/ReadList';
+import PagesToRead from '../Pages/PagesToRead/PagesToRead';
 
 export const router = createBrowserRouter([
   {
@@ -15,8 +17,7 @@ export const router = createBrowserRouter([
     children: [
         {
             index: true,
-            loader: () => fetch('booksData.json'),
-            path: "/",
+            loader: () => fetch('/booksData.json').then(res => res.json()),
             Component: Home,
         },
         {
@@ -26,7 +27,17 @@ export const router = createBrowserRouter([
         {
             path: "/bookDetails/:id",
             Component: BookDetails,
-            loader: () => fetch('booksData.json'),
+            loader: () => fetch('/booksData.json').then(res => res.json()),
+        },
+        {
+            path: "/readList",
+            Component: ReadList,
+            loader: () => fetch('/booksData.json').then(res => res.json()),
+        },
+        {
+            path: "/pagesToRead",
+            Component: PagesToRead,
+            loader: () => fetch('/booksData.json').then(res => res.json()),
         }
     ]
   },

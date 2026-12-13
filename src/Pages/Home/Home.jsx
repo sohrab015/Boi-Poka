@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from 'react';
 import Banner from '../../Component/Banner/Banner';
 import Books from '../Books/Books';
 import { useLoaderData } from 'react-router';
