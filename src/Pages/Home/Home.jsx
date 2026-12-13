@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import Banner from '../../Component/Banner/Banner';
+import Books from '../Books/Books';
+import { useLoaderData } from 'react-router';
 
 const Home = () => {
+
+    const data = useLoaderData()
+
     return (
         <div>
-            <h1>im home</h1>
+            <Banner></Banner>
+            <Books data={data}></Books>
         </div>
     );
 };
